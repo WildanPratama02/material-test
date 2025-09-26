@@ -1,0 +1,120 @@
+/* Mobile-specific improvements */
+@media screen and (max-width: 768px) {
+  /* Improved table responsiveness */
+  .table-responsive {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .table-responsive table {
+    font-size: 14px;
+  }
+
+  /* Better form layouts */
+  .form-control, .form-select {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Card improvements */
+  .card {
+    margin-bottom: 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  /* Improved button spacing */
+  .btn-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    margin: 0.25rem 0;
+  }
+
+  /* Menu improvements */
+  .layout-menu {
+    width: 100%;
+    max-width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .layout-menu-expanded .layout-menu {
+    transform: translateX(0);
+  }
+
+  /* Form layout improvements */
+  .col-form-label {
+    padding-bottom: 0.5rem;
+  }
+
+  .input-group {
+    margin-bottom: 1rem;
+  }
+
+  /* Modal improvements */
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  /* Improved spacing */
+  .container-xxl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Better touch targets */
+  .nav-link, .menu-link {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Improved select2 on mobile */
+  .select2-container .select2-selection--single {
+    height: 38px;
+  }
+
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 38px;
+  }
+}
+
+/* Performance improvements */
+@media screen and (max-width: 480px) {
+  /* Reduce animations on mobile for better performance */
+  * {
+    transition-duration: 0.1s !important;
+  }
+
+  /* Simplified shadows */
+  .card {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important;
+  }
+}
+
+/* High-DPI screen optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .img-fluid {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .btn:hover {
+    background-color: inherit;
+  }
+  
+  /* Remove hover effects that might cause delay */
+  .menu-item:hover,
+  .nav-item:hover {
+    background-color: transparent !important;
+  }
+}
