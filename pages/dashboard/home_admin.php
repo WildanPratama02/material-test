@@ -83,13 +83,17 @@ require_permission("view_dashboard");
         <!-- Menu -->
 
         <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
-          <div class="app-brand demo">
+         <div class="app-brand demo">
             <a href="../../pages/dashboard/home_admin.php" class="app-brand-link">
-            <span style="display: flex; justify-content: center; align-items: center; width: 100%;">
-              <img src="../../assets/img/parkland.png" style="width: 40%;" alt="" loading="lazy">
-            </span>
+              <img src="../../assets/img/logo biru.png" width=80% alt="" loading="lazy">
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
             </a>
           </div>
+
+          <div class="menu-inner-shadow"></div>
 
           <ul class="menu-inner py-1">
             <!-- Dashboard -->

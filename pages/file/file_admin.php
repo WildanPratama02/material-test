@@ -84,8 +84,8 @@ require_permission("view_data");
 
         <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
           <div class="app-brand demo">
-            <a href="../../pages/home_admin.php" class="app-brand-link">
-              <img src="../assets/img/logo biru.png" width=80% alt="" loading="lazy">
+            <a href="../../pages/dashboard/home_admin.php" class="app-brand-link">
+              <img src="../../assets/img/logo biru.png" width=80% alt="" loading="lazy">
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">

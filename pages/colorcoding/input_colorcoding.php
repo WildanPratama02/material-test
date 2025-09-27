@@ -82,9 +82,9 @@ require_permission("input_quality_only");
         <!-- Menu -->
 
         <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
-          <div class="app-brand demo">
+         <div class="app-brand demo">
             <a href="../../pages/dashboard/home_admin.php" class="app-brand-link">
-              <img src="../assets/img/logo biru.png" width=80% alt="" loading="lazy">
+              <img src="../../assets/img/logo biru.png" width=80% alt="" loading="lazy">
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -182,55 +182,63 @@ require_permission("input_quality_only");
                     <div class="row">
                       <div class="col-lg-12">
                         <div class="card-body">
-                        <div class="container mt-2">
-                          <h2 class="mb-4 ">Input Color Coding Data</h2>
-                          <form method="post" action="process_colorcoding.php">
-                            <div class="mb-3">
-                              <label for="model_number" class="form-label">Model Number:</label>
-                              <input type="text" class="form-control form-control-mobile" name="model_number" id="model_number" required>
-                            </div>
-                            <div class="mb-3">
-                              <label for="model_name" class="form-label">Model Name:</label>
-                              <input type="text" class="form-control form-control-mobile" name="model_name" id="model_name" required>
-                            </div>
-                            <div class="mb-3">
-                              <label for="material_way_id" class="form-label">Material Way ID:</label>
-                              <input type="text" class="form-control form-control-mobile" name="material_way_id" id="material_way_id">
-                            </div>
-                            <div class="mb-3">
-                              <label for="article_number" class="form-label">Article Number:</label>
-                              <input type="text" class="form-control form-control-mobile" name="article_number" id="article_number" required>
-                            </div>
-                            <div class="mb-3">
-                              <label for="color_combination" class="form-label">Color Combination:</label>
-                              <input type="text" class="form-control form-control-mobile" name="color_combination" id="color_combination">
-                            </div>
-                            <div class="mb-3">
-                              <label for="gender" class="form-label">Gender:</label>
-                              <select class="form-select" name="gender" id="gender">
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Unisex">Unisex</option> 
-                              </select>
-                            </div>
-                            <div class="mb-3">
-                              <label for="last_number" class="form-label">Last Number:</label>
-                              <input type="text" class="form-control form-control-mobile" name="last_number" id="last_number">
-                            </div>
-                            <div class="mb-3">
-                              <label for="date" class="form-label">Date:</label>
-                              <input type="date" class="form-control form-control-mobile" name="date" id="date" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                          <div class="container mt-2">
+                            <h2 class="mb-4 ">Input Color Coding Data</h2>
+                            <form method="post" action="process_colorcoding.php">
+                              <div class="mb-3">
+                                <label for="model_number" class="form-label">Model Number:</label>
+                                <input type="text" class="form-control form-control-mobile" name="model_number" id="model_number" required>
                               </div>
+                              <div class="mb-3">
+                                <label for="model_name" class="form-label">Model Name:</label>
+                                <input type="text" class="form-control form-control-mobile" name="model_name" id="model_name" required>
+                              </div>
+                              <div class="mb-3">
+                                <label for="material_way_id" class="form-label">Material Way ID:</label>
+                                <input type="text" class="form-control form-control-mobile" name="material_way_id" id="material_way_id">
+                              </div>
+                              <div class="mb-3">
+                                <label for="article_number" class="form-label">Article Number:</label>
+                                <input type="text" class="form-control form-control-mobile" name="article_number" id="article_number" required>
+                              </div>
+                              <div class="mb-3">
+                                <label for="color_combination" class="form-label">Color Combination:</label>
+                                <input type="text" class="form-control form-control-mobile" name="color_combination" id="color_combination">
+                              </div>
+                              <div class="mb-3">
+                                <label for="gender" class="form-label">Gender:</label>
+                                <select class="form-select" name="gender" id="gender">
+                                  <option value="Male">Male</option>
+                                  <option value="Female">Female</option>
+                                  <option value="Unisex">Unisex</option> 
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <label for="last_number" class="form-label">Last Number:</label>
+                                <input type="text" class="form-control form-control-mobile" name="last_number" id="last_number">
+                              </div>
+                              <div class="mb-3">
+                                <label for="date" class="form-label">Date:</label>
+                                <input type="date" class="form-control form-control-mobile" name="date" id="date" required>
+                              </div>
+                              <div class="mt-4 text-end">
+                                <a href="colorcoding_admin.php" class="btn btn-secondary me-2">
+                                  <i class="fa-solid fa-arrow-left"></i> Back
+                                </a>
+                                <button type="reset" class="btn btn-outline-secondary me-2">
+                                  <i class="fa-solid fa-rotate-left"></i> Reset
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                  <i class="fa-solid fa-save"></i> Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <!--/ Total Revenue -->
-
-                <!--/ Transactions -->
               </div>
             </div>
             <!-- / Content -->
