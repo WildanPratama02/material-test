@@ -6,7 +6,7 @@ redirect_if_not_logged_in();
 require_permission("view_data");
 
 // Fetch data from database
-$query = "SELECT id_ins, model, incoming_date, inspection_date, supplier_name, material_name, color, qty_incoming, qty_inspection FROM tb_summary_inspection_leather ORDER BY incoming_date DESC";
+$query = "SELECT id_ins, model, incoming_date, inspection_date, supplier_name, material_name, color, qty_incoming, qty_inspection, percentage_release, scratch, loose, texture, thickness, veins, color_inconsistent, total_qty_reject, percentage_reject FROM tb_summary_inspection_leather ORDER BY incoming_date DESC";
 $result = mysqli_query($koneksi, $query);
 ?>
 <!DOCTYPE html>
@@ -247,6 +247,15 @@ $result = mysqli_query($koneksi, $query);
                               <th>Color</th>
                               <th>Qty Incoming</th>
                               <th>Qty Inspection</th>
+                              <th class="d-none">Percentage Release</th>
+                              <th class="d-none">Scratch</th>
+                              <th class="d-none">Loose</th>
+                              <th class="d-none">Texture</th>
+                              <th class="d-none">Thickness</th>
+                              <th class="d-none">Veins</th>
+                              <th class="d-none">Color Inconsistent</th>
+                              <th class="d-none">Total Quantity Reject</th>
+                              <th class="d-none">Percentage Reject</th>
                               <th>Actions</th>
                             </tr>
                           </thead>
@@ -264,6 +273,15 @@ $result = mysqli_query($koneksi, $query);
                               echo "<td>" . htmlspecialchars($row['color']) . "</td>";
                               echo "<td>" . number_format($row['qty_incoming'], 2) . "</td>";
                               echo "<td>" . number_format($row['qty_inspection'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['percentage_release'], 2) . "%</td>";
+                              echo "<td class='d-none'>" . number_format($row['scratch'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['loose'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['texture'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['thickness'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['veins'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['color_inconsistent'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['total_qty_reject'], 2) . "</td>";
+                              echo "<td class='d-none'>" . number_format($row['percentage_reject'], 2) . "%</td>";
                               echo "<td class='text-center action-buttons'>
                                       <div class='btn-group' role='group'>
                                         <button type='button' class='btn btn-info btn-icon detail-btn' data-bs-toggle='modal' data-bs-target='#detailModal' data-id='" . htmlspecialchars($row['id_ins']) . "' title='Detail'>
@@ -273,7 +291,7 @@ $result = mysqli_query($koneksi, $query);
                                         <a href='edit_summary.php?id=" . urlencode($row['id_ins']) . "' class='btn btn-warning btn-icon' title='Edit'>
                                           <i class='fas fa-edit'></i>
                                         </a>
-                                        <a href='delete_summary.php?id=" . urlencode($row['id_ins']) . "' class='btn btn-danger btn-icon' title='Delete' onclick='return confirm(\"Are you sure you want to delete this data?\")'>
+                                        <a href='delete_summary.php?id=" . urlencode($row['id_ins']) . "' class='btn btn-danger btn-icon' title='Delete' onclick=\"return confirm('Are you sure you want to delete this data?')\">
                                           <i class='fas fa-trash'></i>
                                         </a>
                                         " : "") . "
@@ -369,7 +387,7 @@ $result = mysqli_query($koneksi, $query);
                   text: '<i class="fas fa-file-excel"></i> Excel',
                   className: 'dropdown-item',
                   exportOptions: {
-                    columns: [1, 2, 3, 4, 5, 6, 7, 8]
+                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
                   }
                 },
                 {
@@ -377,7 +395,7 @@ $result = mysqli_query($koneksi, $query);
                   text: '<i class="fas fa-file-pdf"></i> PDF',
                   className: 'dropdown-item',
                   exportOptions: {
-                    columns: [1, 2, 3, 4, 5, 6, 7, 8]
+                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
                   }
                 },
                 {
@@ -385,7 +403,7 @@ $result = mysqli_query($koneksi, $query);
                   text: '<i class="fas fa-print"></i> Print',
                   className: 'dropdown-item',
                   exportOptions: {
-                    columns: [1, 2, 3, 4, 5, 6, 7, 8]
+                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
                   }
                 }
               ]

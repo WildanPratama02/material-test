@@ -1,6 +1,9 @@
 <?php
-session_start();
-include 'koneksi.php';
+require_once "../../includes/functions.php";
+require_once "../../includes/rbac.php";
+require_once "../../config/koneksi.php";
+redirect_if_not_logged_in();
+require_permission("view_data");
 
 // Pastikan hanya request POST yang diproses untuk keamanan
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -24,7 +27,7 @@ if (isset($_FILES['img']) && $_FILES['img']['error'] === UPLOAD_ERR_OK) {
     $img_name = $_FILES['img']['name'];
     
     // Tentukan direktori upload
-    $upload_dir = '../uploads/';
+    $upload_dir = '../../uploads/';
     
     // Buat direktori jika belum ada
     if (!is_dir($upload_dir)) {
