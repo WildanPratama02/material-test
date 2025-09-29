@@ -254,12 +254,17 @@ require_permission("view_data");
                                             <a href="detil_colorcoding.php?id=<?php echo $d['model_number']; ?>" class="btn btn-sm btn-icon btn-outline-info" title="Detail">
                                                 <i class="fa-solid fa-eye"></i>
                                             </a>
-                                            <a href="edit_colorcoding.php?id=<?php echo $d['model_number']; ?>" class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
+                                            <?php 
+                                            if (has_permission("input_quality_only")) {
+                                              echo '<a href="edit_colorcoding.php?id=' . $d['model_number'] . '" class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
                                                 <i class="fa-solid fa-pencil"></i>
-                                            </a>
-                                            <a href="delete_colorcoding.php?id=<?php echo $d['model_number']; ?>" class="btn btn-sm btn-icon btn-outline-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');" title="Delete">
+                                            </a>';
+                                                                     
+                                            echo '<a href="delete_colorcoding.php?id=' . $d['model_number'] . '" class="btn btn-sm btn-icon btn-outline-danger" onclick="return confirm(&quot;Apakah Anda yakin ingin menghapus data ini?&quot;);" title="Delete">
                                                 <i class="fa-solid fa-trash-can"></i>
-                                            </a>
+                                            </a>';
+                                            }
+                                            ?>
                                         </div>
                                     </div>
                                     <div class="card-body">

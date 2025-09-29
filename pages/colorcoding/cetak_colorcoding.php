@@ -2,7 +2,7 @@
 require_once "../../includes/functions.php";
 require_once "../../includes/rbac.php";
 redirect_if_not_logged_in();
-require_permission("view_report");
+require_permission("view_data");
 
 // Memastikan ID ada di URL dan tidak kosong
 if (!isset($_GET['id']) || empty($_GET['id'])) {

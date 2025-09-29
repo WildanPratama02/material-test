@@ -208,6 +208,22 @@ $result = mysqli_query($koneksi, $query);
           <div class="content-wrapper">
             <!-- Content -->
             <div class="container-xxl flex-grow-1 container-p-y">
+              <?php
+              // Display status messages
+              if (isset($_GET['status'])) {
+                  if ($_GET['status'] == 'deleted') {
+                      echo '<div class="alert alert-success alert-dismissible" role="alert">
+                              Data has been successfully deleted
+                              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                          </div>';
+                  } else if ($_GET['status'] == 'error') {
+                      echo '<div class="alert alert-danger alert-dismissible" role="alert">
+                              An error occurred while processing your request
+                              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                          </div>';
+                  }
+              }
+              ?>
               <div class="row">
                 <div class="col-12">
                   <div class="card">
@@ -253,12 +269,14 @@ $result = mysqli_query($koneksi, $query);
                                         <button type='button' class='btn btn-info btn-icon detail-btn' data-bs-toggle='modal' data-bs-target='#detailModal' data-id='" . htmlspecialchars($row['id_ins']) . "' title='Detail'>
                                           <i class='fas fa-eye'></i>
                                         </button>
+                                        " . (has_permission("delete_data") ? "
                                         <a href='edit_summary.php?id=" . urlencode($row['id_ins']) . "' class='btn btn-warning btn-icon' title='Edit'>
                                           <i class='fas fa-edit'></i>
                                         </a>
                                         <a href='delete_summary.php?id=" . urlencode($row['id_ins']) . "' class='btn btn-danger btn-icon' title='Delete' onclick='return confirm(\"Are you sure you want to delete this data?\")'>
                                           <i class='fas fa-trash'></i>
                                         </a>
+                                        " : "") . "
                                       </div>
                                     </td>";
                               echo "</tr>";

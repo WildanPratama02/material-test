@@ -164,9 +164,13 @@ if (!$data) {
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0">Detail Color Coding: <span class="text-primary"><?php echo htmlspecialchars($data['model_name']); ?></span></h5>
                                 <div>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDetailModal">
+                                    <?php
+                                    if (has_permission("input_quality_only")) {
+                                        echo '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDetailModal">
                                         <i class="fa-solid fa-plus me-1"></i> Tambah Detail
-                                    </button>
+                                    </button>';
+                                    }
+                                    ?>
                                     <a href="cetak_colorcoding.php?id=<?php echo htmlspecialchars($id); ?>" target="_blank" class="btn btn-info">
                                         <i class="fa-solid fa-print me-1"></i> Cetak
                                     </a>
