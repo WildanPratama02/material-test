@@ -38,7 +38,7 @@ require_permission("view_data");
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="../assets/img/parkland.png" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/parkland.png" />
     <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
 
     <!-- Fonts -->
@@ -140,7 +140,7 @@ require_permission("view_data");
                 <span style="margin: 0.25em; border-radius: 0.25em; padding: .25em 0.5em">
                     <i class="fa-solid fa-fw fa-swatchbook"></i>
                 </span>
-                <div data-i18n="Analytics">Color Coding</div>
+                <div data-i18n="Analytics">Color Grouping</div>
               </a>
             </li>
             <li class="menu-item">
@@ -206,7 +206,7 @@ require_permission("view_data");
                       <div class="col-lg-12">
                         <div class="card-body">
                           <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="card-title text-primary mb-0">Data Color Coding</h5>
+                            <h5 class="card-title text-primary mb-0">Data Color Grouping</h5>
                             <?php
                               if (has_permission("input_quality_only")) {
 
@@ -242,25 +242,25 @@ require_permission("view_data");
                               <?php
                               // Pastikan file koneksi.php ada di direktori yang benar
                               include '../../config/koneksi.php'; 
-                              $query = mysqli_query($koneksi, "SELECT * FROM tb_colorcoding ORDER BY model_number DESC");
+                              $query = mysqli_query($koneksi, "SELECT * FROM tb_colorgrouping ORDER BY material_name DESC");
                               if(mysqli_num_rows($query) > 0) {
                                 while ($d = mysqli_fetch_array($query)) {
                               ?>
                               <div class="col-md-6 col-lg-4 mb-4">
                                 <div class="card h-100 color-card">
                                     <div class="card-header d-flex justify-content-between align-items-center">
-                                        <h5 class="card-title mb-0" title="<?php echo htmlspecialchars($d['model_name']); ?>"><?php echo htmlspecialchars($d['model_name']); ?></h5>
+                                        <h5 class="card-title mb-0" title="<?php echo htmlspecialchars($d['material_name']); ?>"><?php echo htmlspecialchars($d['material_name']); ?></h5>
                                         <div>
-                                            <a href="detil_colorcoding.php?id=<?php echo $d['model_number']; ?>" class="btn btn-sm btn-icon btn-outline-info" title="Detail">
+                                            <a href="detil_colorcoding.php?id=<?php echo $d['id_colorgrouping']; ?>" class="btn btn-sm btn-icon btn-outline-info" title="Detail">
                                                 <i class="fa-solid fa-eye"></i>
                                             </a>
                                             <?php 
                                             if (has_permission("input_quality_only")) {
-                                              echo '<a href="edit_colorcoding.php?id=' . $d['model_number'] . '" class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
+                                              echo '<a href="edit_colorcoding.php?id=' . $d['id_colorgrouping'] . '" class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
                                                 <i class="fa-solid fa-pencil"></i>
                                             </a>';
                                                                      
-                                            echo '<a href="delete_colorcoding.php?id=' . $d['model_number'] . '" class="btn btn-sm btn-icon btn-outline-danger" onclick="return confirm(&quot;Apakah Anda yakin ingin menghapus data ini?&quot;);" title="Delete">
+                                            echo '<a href="delete_colorcoding.php?id=' . $d['id_colorgrouping'] . '" class="btn btn-sm btn-icon btn-outline-danger" onclick="return confirm(&quot;Apakah Anda yakin ingin menghapus data ini?&quot;);" title="Delete">
                                                 <i class="fa-solid fa-trash-can"></i>
                                             </a>';
                                             }
@@ -268,15 +268,17 @@ require_permission("view_data");
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <h6 class="card-subtitle text-muted mb-3"><?php echo htmlspecialchars($d['model_number']); ?> / <?php echo htmlspecialchars($d['article_number']); ?></h6>
+                                        <h6 class="card-subtitle text-muted mb-3"><?php echo htmlspecialchars($d['material_name']); ?></h6>
                                         <p class="card-text">
-                                            <strong>Color:</strong> <?php echo htmlspecialchars($d['color_combination']); ?><br>
-                                            <strong>Gender:</strong> <?php echo htmlspecialchars($d['gender']); ?><br>
-                                            <strong>Last:</strong> <?php echo htmlspecialchars($d['last_number']); ?><br>
+                                            <strong>Color:</strong> <?php echo htmlspecialchars($d['jenis_material']); ?><br>
+                                            <strong>Gender:</strong> <?php echo htmlspecialchars($d['color']); ?><br>
+                                            <strong>Supplier:</strong> <?php echo htmlspecialchars($d['supplier']); ?><br>
+                                            <strong>Model:</strong> <?php echo htmlspecialchars($d['model']); ?><br>
+                                            <strong>Artikel:</strong> <?php echo htmlspecialchars($d['artikel']); ?><br>
                                         </p>
                                     </div>
                                     <div class="card-footer">
-                                        <small class="text-muted"><strong>Date:</strong> <?php echo date('d M Y', strtotime($d['date'])); ?></small>
+                                        <small class="text-muted"><strong>Receive Date:</strong> <?php echo date('d M Y', strtotime($d['receive_date'])); ?></small>
                                     </div>
                                 </div>
                               </div>

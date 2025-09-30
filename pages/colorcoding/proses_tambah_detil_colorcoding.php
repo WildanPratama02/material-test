@@ -12,11 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Ambil semua data dari form
-$model_number = $_POST['model_number'];
+$id_colorgrouping = $_POST['id_colorgrouping'];
 $material_name = $_POST['material_name'];
-$pantone_color = $_POST['pantone_color'];
-$shoepart = $_POST['shoepart'];
-$supplier = $_POST['supplier'];
 
 // Inisialisasi variabel untuk nama file gambar
 $new_img_name = '';
@@ -46,39 +43,39 @@ if (isset($_FILES['img']) && $_FILES['img']['error'] === UPLOAD_ERR_OK) {
         // Pindahkan file yang diupload ke direktori tujuan
         if (!move_uploaded_file($img_tmp_name, $upload_path)) {
             // Gagal memindahkan file, redirect dengan pesan error
-            header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=gagal_upload");
+            header("location:detil_colorgrouping.php?id=" . urlencode($id_colorgrouping) . "&status=gagal_upload");
             exit;
         }
     } else {
         // Tipe file tidak diizinkan, redirect dengan pesan error
-        header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=gagal_tipe");
+        header("location:detil_colorgrouping.php?id=" . urlencode($id_colorgrouping) . "&status=gagal_tipe");
         exit;
     }
 } else {
     // Error saat upload atau tidak ada file yang diunggah, redirect dengan pesan error
-    header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=error_upload");
+    header("location:detil_colorgrouping.php?id=" . urlencode($id_colorgrouping) . "&status=error_upload");
     exit;
 }
 
 // Siapkan dan jalankan query untuk memasukkan data ke database menggunakan prepared statements
-$query = "INSERT INTO tb_detil_colorcoding (model_number, material_name, pantone_color, shoepart, supplier, img) VALUES (?, ?, ?, ?, ?, ?)";
+$query = "INSERT INTO tb_detil_colorgrouping (id_colorgrouping, material_name, img_material) VALUES (?, ?, ?)";
 $stmt = mysqli_prepare($koneksi, $query);
 
 if ($stmt) {
     // Bind parameter ke statement
-    mysqli_stmt_bind_param($stmt, "ssssss", $model_number, $material_name, $pantone_color, $shoepart, $supplier, $new_img_name);
+    mysqli_stmt_bind_param($stmt, "ssssss", $id_colorgrouping, $material_name, $new_img_name);
     
     if (mysqli_stmt_execute($stmt)) {
         // Jika berhasil, redirect kembali ke halaman detail dengan pesan sukses
-        header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=sukses");
+        header("location:detil_colorcoding.php?id=" . urlencode($id_colorgrouping) . "&status=sukses");
     } else {
         // Jika gagal, redirect dengan pesan error database
-        header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=gagal_db");
+        header("location:detil_colorcoding.php?id=" . urlencode($id_colorgrouping) . "&status=gagal_db");
     }
     mysqli_stmt_close($stmt);
 } else {
     // Gagal mempersiapkan statement SQL
-    header("location:detil_colorcoding.php?id=" . urlencode($model_number) . "&status=gagal_prepare");
+    header("location:detil_colorcoding.php?id=" . urlencode($id_colorgrouping) . "&status=gagal_prepare");
 }
 
 mysqli_close($koneksi);

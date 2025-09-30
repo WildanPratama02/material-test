@@ -183,42 +183,34 @@ require_permission("input_quality_only");
                       <div class="col-lg-12">
                         <div class="card-body">
                           <div class="container mt-2">
-                            <h2 class="mb-4 ">Input Color Coding Data</h2>
+                            <h2 class="mb-4 ">Input Color Grouping Data</h2>
                             <form method="post" action="process_colorcoding.php">
                               <div class="mb-3">
-                                <label for="model_number" class="form-label">Model Number:</label>
-                                <input type="text" class="form-control form-control-mobile" name="model_number" id="model_number" required>
+                                <label for="material_name" class="form-label">Material Name:</label>
+                                <input type="text" class="form-control form-control-mobile" name="material_name" id="material_name" required>
                               </div>
                               <div class="mb-3">
-                                <label for="model_name" class="form-label">Model Name:</label>
-                                <input type="text" class="form-control form-control-mobile" name="model_name" id="model_name" required>
+                                <label for="jenis_material" class="form-label">Jenis Material:</label>
+                                <input type="text" class="form-control form-control-mobile" name="jenis_material" id="jenis_material" required>
                               </div>
                               <div class="mb-3">
-                                <label for="material_way_id" class="form-label">Material Way ID:</label>
-                                <input type="text" class="form-control form-control-mobile" name="material_way_id" id="material_way_id">
+                                <label for="color" class="form-label">Color:</label>
+                                <input type="text" class="form-control form-control-mobile" name="color" id="color">
                               </div>
                               <div class="mb-3">
-                                <label for="article_number" class="form-label">Article Number:</label>
-                                <input type="text" class="form-control form-control-mobile" name="article_number" id="article_number" required>
+                                <label for="supplier" class="form-label">Supplier:</label>
+                                <input type="text" class="form-control form-control-mobile" name="supplier" id="supplier" required>
                               </div>
                               <div class="mb-3">
-                                <label for="color_combination" class="form-label">Color Combination:</label>
-                                <input type="text" class="form-control form-control-mobile" name="color_combination" id="color_combination">
+                                <label for="model" class="form-label">Model:</label>
+                                <input type="text" class="form-control form-control-mobile" name="model" id="model">
                               </div>
                               <div class="mb-3">
-                                <label for="gender" class="form-label">Gender:</label>
-                                <select class="form-select" name="gender" id="gender">
-                                  <option value="Male">Male</option>
-                                  <option value="Female">Female</option>
-                                  <option value="Unisex">Unisex</option> 
-                                </select>
+                                <label for="artikel" class="form-label">Artikel:</label>
+                                <input type="text" class="form-control form-control-mobile" name="artikel" id="artikel">
                               </div>
                               <div class="mb-3">
-                                <label for="last_number" class="form-label">Last Number:</label>
-                                <input type="text" class="form-control form-control-mobile" name="last_number" id="last_number">
-                              </div>
-                              <div class="mb-3">
-                                <label for="date" class="form-label">Date:</label>
+                                <label for="date" class="form-label">Receive Date:</label>
                                 <input type="date" class="form-control form-control-mobile" name="date" id="date" required>
                               </div>
                               <div class="mt-4 text-end">

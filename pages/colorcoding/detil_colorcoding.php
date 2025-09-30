@@ -12,7 +12,7 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $id = $_GET['id'];
 // Gunakan prepared statements untuk keamanan
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM tb_colorcoding WHERE model_number = ?");
+$stmt = mysqli_prepare($koneksi, "SELECT * FROM tb_colorgrouping WHERE id_colorgrouping = ?");
 mysqli_stmt_bind_param($stmt, "s", $id);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
@@ -32,7 +32,7 @@ if (!$data) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>Detail Color Coding - <?php echo htmlspecialchars($data['model_name']); ?></title>
+    <title>Detail Color Coding - <?php echo htmlspecialchars($data['material_name']); ?></title>
 
     <meta name="description" content="" />
 
@@ -162,7 +162,7 @@ if (!$data) {
                     <div class="container-xxl flex-grow-1 container-p-y">
                         <div class="card">
                             <div class="card-header d-flex justify-content-between align-items-center">
-                                <h5 class="mb-0">Detail Color Coding: <span class="text-primary"><?php echo htmlspecialchars($data['model_name']); ?></span></h5>
+                                <h5 class="mb-0">Detail Color Coding: <span class="text-primary"><?php echo htmlspecialchars($data['material_name']); ?></span></h5>
                                 <div>
                                     <?php
                                     if (has_permission("input_quality_only")) {
@@ -181,29 +181,26 @@ if (!$data) {
                             </div>
                             <div class="card-body">
                                 <dl class="row">
-                                    <dt class="col-sm-3 detail-label">Model Number</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['model_number']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Material Name</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['material_name']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Model Name</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['model_name']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Jenis Material</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['jenis_material']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Article Number</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['article_number']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Color</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['color']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Color Combination</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['color_combination']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Supplier</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['supplier']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Gender</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['gender']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Model</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['model']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Last Number</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['last_number']); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Artikel</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['artikel']); ?></dd>
 
-                                    <dt class="col-sm-3 detail-label">Material Way ID</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo htmlspecialchars($data['material_way_id'] ? $data['material_way_id'] : '-'); ?></dd>
-
-                                    <dt class="col-sm-3 detail-label">Date</dt>
-                                    <dd class="col-sm-9 detail-value">: <?php echo date('d F Y', strtotime($data['date'])); ?></dd>
+                                    <dt class="col-sm-3 detail-label">Receive Date</dt>
+                                    <dd class="col-sm-9 detail-value">: <?php echo date('d F Y', strtotime($data['receive_date'])); ?></dd>
                                 </dl>
                             </div>
                         </div>
@@ -214,7 +211,7 @@ if (!$data) {
                                 <div class="row g-4">
                                     <?php
                                     // Gunakan prepared statements untuk keamanan
-                                    $stmt_detil = mysqli_prepare($koneksi, "SELECT material_name, pantone_color, shoepart, supplier, img FROM tb_detil_colorcoding WHERE model_number = ?");
+                                    $stmt_detil = mysqli_prepare($koneksi, "SELECT qty_incoming, img_material FROM tb_detil_colorgrouping WHERE id_colorgrouping = ?");
                                     mysqli_stmt_bind_param($stmt_detil, "s", $id);
                                     mysqli_stmt_execute($stmt_detil);
                                     $detil_query = mysqli_stmt_get_result($stmt_detil);
@@ -224,8 +221,8 @@ if (!$data) {
                                     ?>
                                             <div class="col-md-6 col-lg-4">
                                                 <div class="card h-100 part-card">
-                                                    <?php if (!empty($detil_data['img'])) : ?>
-                                                        <img class="card-img-top" src="../../uploads/<?php echo htmlspecialchars($detil_data['img']); ?>" loading="lazy" alt="Shelf Image" style="cursor: pointer;" onclick="showImageModal('../../uploads/<?php echo htmlspecialchars($detil_data['img']); ?>')">
+                                                    <?php if (!empty($detil_data['img_material'])) : ?>
+                                                        <img class="card-img-top" src="../../uploads/<?php echo htmlspecialchars($detil_data['img_material']); ?>" loading="lazy" alt="Shelf Image" style="cursor: pointer;" onclick="showImageModal('../../uploads/<?php echo htmlspecialchars($detil_data['img']); ?>')">
                                                     <?php else : ?>
                                                         <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
                                                             <i class="fa-solid fa-image fa-2x text-muted"></i>
@@ -233,13 +230,6 @@ if (!$data) {
                                                     <?php endif; ?>
                                                     <div class="card-body">
                                                         <h5 class="card-title"><?php echo htmlspecialchars($detil_data['material_name']); ?></h5>
-                                                        <h6 class="card-subtitle text-muted mb-2"><?php echo htmlspecialchars($detil_data['shoepart']); ?></h6>
-                                                        <p class="card-text mb-1">
-                                                            <strong>Color:</strong> <?php echo htmlspecialchars($detil_data['pantone_color']); ?>
-                                                        </p>
-                                                        <p class="card-text">
-                                                            <strong>Supplier:</strong> <?php echo htmlspecialchars($detil_data['supplier']); ?>
-                                                        </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -299,26 +289,14 @@ if (!$data) {
                 </div>
                 <form action="proses_tambah_detil_colorcoding.php" method="POST" enctype="multipart/form-data">
                     <div class="modal-body">
-                        <input type="hidden" name="model_number" value="<?php echo htmlspecialchars($data['model_number']); ?>">
+                        <input type="hidden" name="id_colorgrouping" value="<?php echo htmlspecialchars($data['id_colorgrouping']); ?>">
                         <div class="mb-3">
                             <label for="material_name" class="form-label">Material Name</label>
                             <input type="text" class="form-control form-control-mobile" id="material_name" name="material_name" required>
                         </div>
                         <div class="mb-3">
-                            <label for="pantone_color" class="form-label">Pantone Color</label>
-                            <input type="text" class="form-control form-control-mobile" id="pantone_color" name="pantone_color" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="shoepart" class="form-label">Shoepart</label>
-                            <input type="text" class="form-control form-control-mobile" id="shoepart" name="shoepart" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="supplier" class="form-label">Supplier</label>
-                            <input type="text" class="form-control form-control-mobile" id="supplier" name="supplier" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="img" class="form-label">Shelf Image</label>
-                            <input type="file" class="form-control form-control-mobile" id="img" name="img" accept="image/*" required>
+                            <label for="img" class="form-label">Material Image</label>
+                            <input type="file" class="form-control form-control-mobile" id="img_material" name="img_material" accept="image/*" required>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -335,7 +313,7 @@ if (!$data) {
         <div class="modal-dialog modal-sm modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="imageModalLabel">Shelf Image</h5>
+                    <h5 class="modal-title" id="imageModalLabel">Material Image</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center">
